@@ -5,6 +5,7 @@ using System.Linq;
 using System.Windows.Forms;
 using WonderShoes.AppControls;
 using WonderShoes.AppModels;
+using WonderShoes.Services;
 
 namespace WonderShoes.AppForms
 {
@@ -20,7 +21,14 @@ namespace WonderShoes.AppForms
 
         private void ProductListForm_Load(object sender, EventArgs e)
         {
+            User user = UserSession.User;
+            ordersButton.Visible = user != null && (user.IsManager() || user.IsAdmin());
             RefreshList();
+        }
+
+        private void ordersButton_Click(object sender, EventArgs e)
+        {
+            FormManager.NavigateTo(new OrderListForm(), this);
         }
 
         private void RefreshList()
