@@ -22,5 +22,10 @@ namespace WonderShoes.AppModels
 
         public virtual Product Product { get; set; }
 
+        public override string ToString()
+        {
+            return $"Размер: {Size}, остаток: {Stock}";
+        }
+
     }
 }

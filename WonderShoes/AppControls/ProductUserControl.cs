@@ -1,8 +1,11 @@
-﻿using System.Globalization;
+﻿using System;
+using System.Globalization;
 using System.Drawing;
 using WonderShoes.AppConstants;
 using System.Windows.Forms;
 using WonderShoes.AppModels;
+using WonderShoes.AppForms;
+using WonderShoes.Services;
 
 namespace WonderShoes.AppControls
 {
@@ -16,6 +19,24 @@ namespace WonderShoes.AppControls
             _product = product;
             ShowInfo();
             HighlightRunningLow();
+            ConnectProductClick(this);
+        }
+
+        private void ConnectProductClick(Control control)
+        {
+            control.Cursor = Cursors.Hand;
+            control.Click += Product_Click;
+            foreach (Control child in control.Controls)
+            {
+                ConnectProductClick(child);
+            }
+        }
+
+        private void Product_Click(object sender, EventArgs e)
+        {
+            var currentForm = (ProductListForm)FindForm();
+            var detailForm = new ProductDetailForm { EntityId = _product.IdProduct };
+            FormManager.NavigateTo(detailForm, currentForm);
         }
 
         private void HighlightRunningLow()

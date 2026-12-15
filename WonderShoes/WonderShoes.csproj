@@ -93,6 +93,8 @@
     <Compile Include="AppControls\ProductUserControl.cs"><SubType>UserControl</SubType></Compile>
     <Compile Include="AppControls\ProductUserControl.Designer.cs"><DependentUpon>ProductUserControl.cs</DependentUpon></Compile>
     <Compile Include="AppConstants\Constant.cs" />
+    <Compile Include="AppForms\ProductDetailForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="AppForms\ProductDetailForm.Designer.cs"><DependentUpon>ProductDetailForm.cs</DependentUpon></Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">

@@ -71,7 +71,10 @@ namespace WonderShoes.AppForms
                 query = query.Where(p => p.Category == categoryInput);
             }
 
-            _products = query.ToList();
+            List<Product> products = query.ToList();
+            _products = cheapFirstInput
+                ? products.OrderBy(p => p.GetPrice()).ToList()
+                : products.OrderByDescending(p => p.GetPrice()).ToList();
         }
 
         private void ShowProducts()
