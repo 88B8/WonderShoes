@@ -100,6 +100,11 @@ namespace WonderShoes.AppModels
             int stock = ProductSize.Sum(p => p.Stock) ?? 0;
             return stock <= 3;
         }
+        public override string ToString()
+        {
+            return $"Id: {IdProduct} ({ProductName})";
+        }
+
         public string GetSizeRange()
         {
             return string.Join(", ", ProductSize.Select(size => size.Size));

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -28,6 +29,11 @@ namespace WonderShoes.AppModels
         public virtual ICollection<OrderProduct> OrderProduct { get; set; }
 
         public virtual User User { get; set; }
+
+        public decimal GrandTotal()
+        {
+            return OrderProduct.Sum(position => position.Amount * position.OrderProductPrice) ?? 0m;
+        }
 
     }
 }

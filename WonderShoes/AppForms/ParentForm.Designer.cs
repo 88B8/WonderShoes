@@ -92,6 +92,7 @@
             this.cartPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.cartPictureBox.TabStop = false;
             this.cartPictureBox.Visible = false;
+            this.cartPictureBox.Click += new System.EventHandler(this.cartPictureBox_Click);
             // ParentForm
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;

@@ -41,6 +41,21 @@ namespace WonderShoes.AppForms
         private void ParentForm_Load(object sender, EventArgs e)
         {
             ShowUser();
+            ShowCartIcon();
+        }
+
+        private void ShowCartIcon()
+        {
+            cartPictureBox.Visible = OrderManager.CartExists();
+        }
+
+        private void cartPictureBox_Click(object sender, EventArgs e)
+        {
+            var cart = OrderManager.GetCart();
+            if (cart != null)
+            {
+                FormManager.NavigateTo(new OrderDetailForm { EntityId = cart.IdOrder }, this);
+            }
         }
 
         private void ParentForm_FormClosed(object sender, FormClosedEventArgs e)

@@ -86,6 +86,7 @@ namespace WonderShoes.AppForms
                 UseVisualStyleBackColor = false,
                 Text = "В корзину"
             };
+            toCartButton.Click += toCartButton_Click;
             cartPanel.Controls.AddRange(new Control[]
             {
                 sizeLabel, sizeComboBox, amountLabel, amountNumericUpDown, toCartButton

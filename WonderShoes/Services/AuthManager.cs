@@ -17,6 +17,7 @@ namespace WonderShoes.Services
                 .First();
 
             UserSession.User = user;
+            UserSession.CartUser = null;
         }
     }
 }

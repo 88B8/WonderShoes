@@ -1,6 +1,10 @@
 using System;
+using System.ComponentModel.DataAnnotations;
+using System.Windows.Forms;
 using System.Linq;
 using WonderShoes.AppModels;
+using WonderShoes.Services;
+using WonderShoes.Validators;
 
 namespace WonderShoes.AppForms
 {
@@ -19,6 +23,8 @@ namespace WonderShoes.AppForms
             _product = Program.context.Product.Find(EntityId);
             ShowInfo();
             FillSizeComboBox();
+            cartPanel.Visible = OrderManager.CanAddToCart();
+            toCartButton.Enabled = sizeComboBox.Items.Count > 0;
         }
 
         private void ShowInfo()
@@ -34,6 +40,28 @@ namespace WonderShoes.AppForms
             priceLabel.Text = $"Цена: {_product.GetPrice():0.00} руб.";
             idLabel.Text = $"Id: {_product.IdProduct}";
             photoPictureBox.Image = _product.GetImage();
+        }
+
+        private void toCartButton_Click(object sender, EventArgs e)
+        {
+            var size = (ProductSize)sizeComboBox.SelectedItem;
+            int amount = (int)amountNumericUpDown.Value;
+
+            try
+            {
+                Order cart = OrderManager.GetOrCreateCart();
+                StockValidator.NonNegative(cart, _product.IdProduct, size.Size.Value, amount);
+                OrderManager.CreateOrUpdateOrderProduct(cart, _product, size.Size.Value, amount);
+            }
+            catch (ValidationException ex)
+            {
+                MessageBox.Show(ex.Message, "Добавление в корзину", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            MessageBox.Show("Товар добавлен в корзину", "Товар добавлен в корзину",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            FormManager.NavigateTo(new ProductListForm(), this, false);
         }
 
         private void FillSizeComboBox()

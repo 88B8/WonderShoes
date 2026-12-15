@@ -95,6 +95,14 @@
     <Compile Include="AppConstants\Constant.cs" />
     <Compile Include="AppForms\ProductDetailForm.cs"><SubType>Form</SubType></Compile>
     <Compile Include="AppForms\ProductDetailForm.Designer.cs"><DependentUpon>ProductDetailForm.cs</DependentUpon></Compile>
+    <Compile Include="Services\OrderManager.cs" />
+    <Compile Include="Services\ProductManager.cs" />
+    <Compile Include="Validators\StockValidator.cs" />
+    <Compile Include="Validators\OrderValidator.cs" />
+    <Compile Include="AppForms\OrderDetailForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="AppForms\OrderDetailForm.Designer.cs"><DependentUpon>OrderDetailForm.cs</DependentUpon></Compile>
+    <Compile Include="AppControls\OrderProductUserControl.cs"><SubType>UserControl</SubType></Compile>
+    <Compile Include="AppControls\OrderProductUserControl.Designer.cs"><DependentUpon>OrderProductUserControl.cs</DependentUpon></Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
